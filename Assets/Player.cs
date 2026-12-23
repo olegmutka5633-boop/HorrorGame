@@ -17,6 +17,6 @@ public class Player : MonoBehaviour
         if (Time.timeScale == 0f || EventSystem.current.IsPointerOverGameObject()) return;
         if (!Input.GetMouseButtonDown(0)) return;
         if (!attack.TryAttack()) return;
-        pistol.Shoot(Vector2.right);
+        pistol.Shoot();
     }
 }

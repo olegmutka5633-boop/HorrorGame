@@ -6,19 +6,19 @@ public class Bullet : MonoBehaviour
     [SerializeField] private string _targetTag;
     [SerializeField] private bool _healBoss;
     private float damage;
-    void Awake()
+    void Start()
     {
         GetComponent<Rigidbody2D>().linearVelocity = transform.right * _speed;
     }
     void OnTriggerEnter2D(Collider2D collider)
     {
-        if (collider.GetComponent<Wall>() != null)
+        if (collider.TryGetComponent<Wall>(out _))
         {
             Destroy(gameObject);
             return;
         }
-        if (!collider.CompareTag(_targetTag) && collider.GetComponent<Door>() == null) return;
-        IDamageable target = collider.GetComponent<IDamageable>();
+        if (!collider.CompareTag(_targetTag) && !collider.TryGetComponent<Door>(out _)) return;
+        collider.TryGetComponent<IDamageable>(out IDamageable target);
         if (target != null)
         { 
             target.TakeDamage(damage);

@@ -363,7 +363,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   hp: 0
-  maxHp: 100
+  _maxHp: 100
 --- !u!114 &8861541352496428477
 MonoBehaviour:
   m_ObjectHideFlags: 0

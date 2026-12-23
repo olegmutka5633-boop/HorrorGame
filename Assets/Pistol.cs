@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Pistol : MonoBehaviour
 {
+    [SerializeField] private Transform _visual;
     [SerializeField] private UpgDamage upgDamage;
     [SerializeField] private Bullet bullet;
     [SerializeField] private Transform firePos;
@@ -17,11 +18,11 @@ public class Pistol : MonoBehaviour
     {
       
     }
-    public void Shoot(Vector2 pos)
+    public void Shoot()
     {
-        firePos.right = pos;
-        Bullet b = Instantiate(bullet, firePos.position, firePos.rotation);
+        Bullet b = Instantiate(bullet, firePos.position, _visual.rotation);
         b.ChangeDamage(_damage);
+
     }
     public void Change(float howMany)
     {

@@ -8,7 +8,7 @@ public class Sword : MonoBehaviour
     {
         if (Player.Instance != null)
         {
-            playerHealth = Player.Instance.GetComponent<Health>();
+            Player.Instance.TryGetComponent(out playerHealth);
             return;
         }
         Player player = FindAnyObjectByType<Player>();

@@ -11,8 +11,7 @@ public class EnemyMovement : MonoBehaviour
     }
     public void MoveFromPlayer()
     {
-        //if (Player.Instance == null) return;
+        if (Player.Instance == null) return;
         transform.position = Vector2.MoveTowards(transform.position, Player.Instance.transform.position, -_speed * Time.deltaTime);
     }
-
 }

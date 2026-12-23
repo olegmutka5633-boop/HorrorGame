@@ -12,6 +12,8 @@ public class Boss : MonoBehaviour
     private Pistol pistol;
     private Health health;
     private EnemyMovement enemyMovement;
+    [SerializeField] private Transform _visual;
+
     void Awake()
     {
         Instance = this;
@@ -27,11 +29,11 @@ public class Boss : MonoBehaviour
     }
     public void BossAttack()
     {
-        Vector3 playerPos = Player.Instance.transform.position - pistol.FirePos.position;
-        pistol.Shoot(playerPos);
+        pistol.Shoot();
     }
     void Update()
     {
+        _visual.right = Player.Instance.transform.position - transform.position;
         if (attack.TryAttack())
         { 
            BossAttack();

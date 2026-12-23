@@ -5,9 +5,9 @@ public class HealthUI : MonoBehaviour
 {
     private Health health;
     [SerializeField] private Image fillImage;
-    public void SetHealth(float currentHealt, float maxHealth)
+    public void SetHealth(HealthData data)
     {
-        fillImage.fillAmount = currentHealt / maxHealth;
+        fillImage.fillAmount = data.CurrentHp / data.MaxHp;
     }
     void Awake()
     {
@@ -15,11 +15,10 @@ public class HealthUI : MonoBehaviour
     }
     void OnEnable()
     {
-        health.HealthUI += SetHealth;
+        health.NewHealthUI += SetHealth;
     }
     void OnDisable()
     {
-        health.HealthUI -= SetHealth;
+        health.NewHealthUI -= SetHealth;
     }
-    
 }
